@@ -39,4 +39,15 @@ const pages = defineCollection({
   }),
 });
 
-export const collections = { practices, blog, pages };
+// экспериментальное: practices/admin-db.md → practices/admin-db; первая часть id — подраздел
+const lab = defineCollection({
+  loader: glob({ base: './src/content/lab', pattern: '**/*.md' }),
+  schema: z.object({
+    title: z.string(),
+    description: z.string(),
+    date: z.coerce.date(),
+    order: z.number().default(0),
+  }),
+});
+
+export const collections = { practices, blog, pages, lab };

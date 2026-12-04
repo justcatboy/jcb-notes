@@ -10,7 +10,7 @@ import { siteTag, siteVersion } from '../version';
 interface Props {
   title?: string;
   description?: string;
-  section?: 'blog' | 'practices';
+  section?: 'blog' | 'practices' | 'lab';
   md?: string;
 }
 
@@ -22,7 +22,9 @@ const year = new Date().getFullYear();
 const copyrightYears = year > FIRST_YEAR ? `${FIRST_YEAR}–${year}` : `${FIRST_YEAR}`;
 const nav = [
   { id: 'blog', label: 'блог', href: page('blog/') },
-  { id: 'practices', label: 'практики', href: page('practices/') },];
+  { id: 'practices', label: 'практики', href: page('practices/') },
+  { id: 'lab', label: 'экспериментально', href: page('lab/') },
+];
 ---
 
 <!doctype html>

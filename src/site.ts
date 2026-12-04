@@ -6,13 +6,15 @@ export const REPO = 'https://github.com/justcatboy/jcb-notes';
 export type Doc =
   | { collection: 'practices'; entry: CollectionEntry<'practices'> }
   | { collection: 'blog'; entry: CollectionEntry<'blog'> }
-  | { collection: 'pages'; entry: CollectionEntry<'pages'> };
+  | { collection: 'pages'; entry: CollectionEntry<'pages'> }
+  | { collection: 'lab'; entry: CollectionEntry<'lab'> };
 
 export function docPath(collection: Doc['collection'], id: string): string {
   return collection === 'pages' ? id : `${collection}/${id}`;
 }
 
 export function downloadName(collection: Doc['collection'], id: string): string {
+  if (collection === 'lab') return `lab-${id.split('/').at(-1)}.md`;
   return `${collection === 'practices' ? `jcb-${id}` : id}`.replaceAll('/', '-') + '.md';
 }
 
@@ -21,7 +23,17 @@ export async function allDocs(): Promise<Doc[]> {
     ...(await getCollection('practices')).map((entry) => ({ collection: 'practices' as const, entry })),
     ...(await getCollection('blog')).map((entry) => ({ collection: 'blog' as const, entry })),
     ...(await getCollection('pages')).map((entry) => ({ collection: 'pages' as const, entry })),
+    ...(await getCollection('lab')).map((entry) => ({ collection: 'lab' as const, entry })),
   ];
+}
+
+// подраздел экспериментального — имя папки и заголовок сюда
+export const labSections = [{ id: 'practices', title: 'Практики' }];
+
+export async function getLab(section: string): Promise<CollectionEntry<'lab'>[]> {
+  return (await getCollection('lab'))
+    .filter((entry) => entry.id.split('/')[0] === section)
+    .sort((a, b) => a.data.order - b.data.order || a.data.title.localeCompare(b.data.title));
 }
 
 export const isDraft = (version: string) => version.startsWith('v0.');

@@ -103,6 +103,7 @@ body {
 .compact a.muted { color: var(--muted); }
 .compact .code { color: var(--muted); font-size: 0.85em; }
 .more { font-size: 0.9em; }
+.lab-all { font-size: 0.9em; color: var(--muted); overflow-wrap: anywhere; }
 @media (max-width: 560px) {
   .compact li { grid-template-columns: minmax(0, 1fr); gap: 0; }
   .compact .code { display: none; }
