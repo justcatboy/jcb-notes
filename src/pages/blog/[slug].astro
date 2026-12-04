@@ -40,7 +40,7 @@ const hasToc = tocItems(headings).length > 0;
         <time datetime={day(date)}>{day(date)}</time>
         {updated && <span>обновлено <time datetime={day(updated)}>{day(updated)}</time></span>}
         <Tags tags={tags} />
-        <a class="dl" href={page(md)} download={downloadName('blog', post.id)}>Скачать .md</a>
+        <a class="dl" href={page(md)} download={downloadName(post.id)}>Скачать .md</a>
       </div>
     </header>
     {

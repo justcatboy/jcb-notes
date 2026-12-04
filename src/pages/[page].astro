@@ -22,7 +22,7 @@ const header = headerLine(entry.data);
       <h1>{entry.data.title}</h1>
       <div class="meta">
         {header && <span>{header}</span>}
-        <a class="dl" href={page(md)} download={downloadName('pages', entry.id)}>Скачать .md</a>
+        <a class="dl" href={page(md)} download={downloadName(entry.id)}>Скачать .md</a>
       </div>
     </header>
     <Toc headings={headings} min={2} />

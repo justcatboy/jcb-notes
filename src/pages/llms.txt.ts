@@ -8,8 +8,7 @@ export const GET: APIRoute = async () => {
   const pages = await getCollection('pages');
   const parts = [
     `# ${SITE_TITLE}`,
-    '> Личный блог о разном, гайды и практики jcb-* — правила для проектов, на которые можно сослаться с версией.',
-    `Практики: ${absolute('practices/llms.txt')} — оглавление, как пользоваться, ссылки на .md каждой практики.`,
+    '> Личный блог о разном: заметки и гайды.',
     [
       '## Блог',
       '',

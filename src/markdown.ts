@@ -8,7 +8,6 @@ export const absolute = (path: string) => `${site}${page(path)}`;
 
 export interface DocHeader {
   title: string;
-  code?: string;
   version?: string;
   date?: Date;
 }

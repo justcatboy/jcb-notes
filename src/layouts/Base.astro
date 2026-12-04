@@ -10,7 +10,7 @@ import { siteTag, siteVersion } from '../version';
 interface Props {
   title?: string;
   description?: string;
-  section?: 'blog' | 'practices';
+  section?: 'blog';
   md?: string;
 }
 
@@ -20,9 +20,7 @@ const versionHref = siteTag && `${REPO}/tree/${siteTag}`;
 const FIRST_YEAR = 2026;
 const year = new Date().getFullYear();
 const copyrightYears = year > FIRST_YEAR ? `${FIRST_YEAR}–${year}` : `${FIRST_YEAR}`;
-const nav = [
-  { id: 'blog', label: 'блог', href: page('blog/') },
-  { id: 'practices', label: 'практики', href: page('practices/') },];
+const nav = [{ id: 'blog', label: 'блог', href: page('blog/') }];
 ---
 
 <!doctype html>
